@@ -3,6 +3,7 @@
 **Your agents' memory, searchable.** One local index over every AI coding-agent session on your machine — Claude Code, Codex, WorkBuddy, Gemini CLI — with a CLI, a web UI, and an MCP server so any agent can recall what another agent did.
 
 [![npm](https://img.shields.io/npm/v/deja-memory?color=a78bfa)](https://www.npmjs.com/package/deja-memory)
+[![npm downloads](https://img.shields.io/npm/dm/deja-memory?color=a78bfa)](https://www.npmjs.com/package/deja-memory)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D22.5-3c873a)](https://nodejs.org)
 [![dependencies](https://img.shields.io/badge/runtime%20deps-0-success)](#)
