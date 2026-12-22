@@ -73,6 +73,20 @@ Useful flags: `--home <dir>` (read agent data from another home, handy for tests
 - Session titles are searchable too, even when the word only appears in the summary.
 - Agent-injected noise (`<system-reminder>`, `<environment_context>`, tool definitions) is stripped before indexing.
 
+## Benchmark
+
+`npm run bench` builds a deterministic synthetic corpus (3,000 sessions / 31,446 messages across Claude Code, Codex, Gemini CLI and WorkBuddy, mixed English and Chinese) and measures deja against two baselines on the same SQLite file — a brute-force `LIKE '%term%'` scan and FTS5's default `unicode61` tokenizer — using 40 planted queries (18 English, 22 Chinese). Ground truth is brute-forced; results are in [`bench/RESULTS.md`](bench/RESULTS.md).
+
+Headline numbers (Node 22, warm cache, top-10):
+
+| engine | hit@10 | Chinese hit@10 | P95 on the 30 FTS-eligible queries |
+| --- | --- | --- | --- |
+| **deja** (trigram + LIKE fallback) | 40/40 | 22/22 | **3.4 ms** |
+| `LIKE` scan | 40/40 | 22/22 | 51 ms |
+| FTS5 `unicode61` | 18/40 | **0/22** | — (misses the matches) |
+
+The trigram path is ~15× faster at P95 than scanning with `LIKE`, the 2-character Chinese queries fall back to `LIKE` and cost ~30–40 ms at this size, and the default tokenizer finds none of the Chinese queries. Caveats (synthetic corpus, single machine, warm cache) are spelled out in the report.
+
 ## MCP: let your agents remember
 
 `deja mcp` speaks MCP over stdio. It exposes three deliberately small tools:

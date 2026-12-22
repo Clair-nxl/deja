@@ -6,3 +6,4 @@ dist/
 .deja-dev/
 .demo-home/
 .shots/
+bench/.tmp/
