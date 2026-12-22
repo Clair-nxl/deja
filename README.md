@@ -43,6 +43,12 @@ npm install -g deja-memory
 deja
 ```
 
+Or straight from GitHub (no registry needed):
+
+```bash
+npx -y github:Clair-nxl/deja
+```
+
 Requires **Node.js ≥ 22.5** (uses the built-in `node:sqlite`; no native modules to compile).
 
 ## CLI
