@@ -1,0 +1,43 @@
+{
+  "name": "deja-memory",
+  "version": "0.1.0",
+  "description": "Search every AI coding-agent session on your machine — Claude Code, Codex, WorkBuddy, Gemini CLI — from one CLI, a local web UI, and an MCP server.",
+  "type": "module",
+  "bin": {
+    "deja": "dist/cli.js",
+    "deja-memory": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "mcp",
+    "memory",
+    "search",
+    "sqlite",
+    "session"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Clair-nxl/deja.git"
+  },
+  "homepage": "https://github.com/Clair-nxl/deja#readme",
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}
